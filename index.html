@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7fb"><title>Java Week — Learning Tracker</title>
+<style>
+:root{--ink:#202638;--muted:#6c7485;--line:#e7e9ef;--paper:#fff;--bg:#f5f6fa;--accent:#635bdb;--accent2:#8a83f0;--green:#18865b;--greenbg:#e4f6ed;--shadow:0 10px 30px rgba(29,35,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1050px;margin:0 auto;padding:38px 22px 70px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 7px}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.04em;line-height:1.1;margin:0 0 9px}.sub{color:var(--muted);margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;font-weight:650;color:var(--ink);cursor:pointer}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:13px;margin:25px 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:var(--shadow)}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.muted{color:var(--muted);font-size:13px}.big{font-size:26px;font-weight:800;letter-spacing:-.04em}.bar{height:9px;border-radius:99px;background:#eeeff5;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}
+.stat{display:flex;flex-direction:column;justify-content:center}.stat strong{font-size:27px;letter-spacing:-.04em}.stat span{font-size:13px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 2px 13px}.section-title h2{font-size:18px;margin:0;letter-spacing:-.02em}.section-title span{font-size:12px;color:var(--muted)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:14px}.day{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}
+.day-head{padding:17px 19px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #f0f1f5}
+.day-head h3{font-size:16px;margin:0 0 3px}.day-head p{font-size:12px;color:var(--muted);margin:0}
+.tag{font-size:11px;font-weight:750;background:#f0efff;color:#554cc7;border-radius:99px;padding:4px 9px;white-space:nowrap}.tag.high{background:var(--greenbg);color:var(--green)}
+.tasks{padding:7px 18px 2px}.task{display:flex;align-items:flex-start;gap:10px;padding:8px 0;color:#343b4c;font-size:14px}.task input{appearance:none;width:17px;height:17px;flex:0 0 17px;border:1.5px solid #c8cbd6;border-radius:5px;margin:2px 0 0;cursor:pointer;background:#fff}.task input:checked{background:var(--accent);border-color:var(--accent)}.task input:checked:after{content:"✓";display:block;color:white;font-size:12px;text-align:center;line-height:15px;font-weight:800}.task.done span{text-decoration:line-through;color:#9a9eaa}
+.practice{margin:8px 18px 17px;padding:11px 12px;background:#f8f8fc;border-radius:10px;font-size:13px;color:#545b6d}.practice b{color:#33394b}
+.day-foot{padding:0 18px 15px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.priority{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:24px;box-shadow:var(--shadow)}.priority h2{font-size:17px;margin:0 0 6px}.priority p{margin:0 0 12px;color:var(--muted);font-size:13px}.priority ol{margin:0;padding-left:21px}.priority li{padding:3px 0;font-size:14px}
+.notes{margin-top:23px}.notes label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}.notes textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px inherit;resize:vertical;outline-color:var(--accent)}
+.datebox{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:13px}.datebox input{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:white;color:var(--ink)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202638;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:700px){.wrap{padding:25px 14px 50px}.top{display:block}.actions{margin-top:17px}.summary{grid-template-columns:1fr 1fr}.progress-panel{grid-column:1/-1}.days{grid-template-columns:1fr}.day-head{padding:15px 16px}.tasks{padding-left:16px;padding-right:16px}.practice{margin-left:16px;margin-right:16px}}
+
+/* Rose-gold study makeover */
+:root{
+ --ink:#542b35;--muted:#987780;--line:#efd2d0;--paper:#fffaf8;--bg:#fff4f1;
+ --accent:#b76e79;--accent2:#e4a5a2;--green:#477b60;--greenbg:#e7f3e9;
+ --shadow:0 12px 30px rgba(155,91,102,.10)
+}
+body{
+ background:
+ radial-gradient(circle at 8% 5%,rgba(242,190,190,.32),transparent 25%),
+ radial-gradient(circle at 94% 22%,rgba(255,218,205,.45),transparent 25%),
+ linear-gradient(135deg,#fff7f4,#fcebea 55%,#fff8f4);
+ color:var(--ink)
+}
+.wrap{max-width:1160px;padding-top:32px}
+.top{background:linear-gradient(110deg,rgba(255,255,255,.86),rgba(255,239,236,.9));border:1px solid #f1d5d2;border-radius:23px;padding:24px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.top:after{content:"🌸  ✨  🎀";position:absolute;right:25px;bottom:10px;font-size:23px;opacity:.55;letter-spacing:8px;pointer-events:none}
+.eyebrow{color:#ad6572}
+h1{color:#6a3540}
+.sub{color:#987780}
+.btn{border-color:#e9c9c8;background:#fffaf9;color:#713d48}
+.btn.primary{background:linear-gradient(135deg,#b96f7b,#d99a9c);border-color:#c27c86;color:white}
+.panel,.day,.priority{border-color:#efd5d1;background:rgba(255,252,250,.93);box-shadow:0 8px 22px rgba(158,95,103,.08)}
+.panel{border-radius:20px}
+.progress-panel{background:linear-gradient(135deg,#fffdfc,#ffefed)}
+.bar{background:#f4dfe0}.fill{background:linear-gradient(90deg,#b66b79,#e5aaa2)}
+.stat strong{color:#8c4e5a}
+.section-title h2{color:#713d48}
+.day{border-radius:18px;position:relative}
+.day-head{background:linear-gradient(90deg,#fffaf9,#fff2f0);border-color:#f4e3e0}
+.day-head h3{color:#713d48}
+.tag{background:#f5e6f4;color:#865b86}
+.tag.high{background:#fce2df;color:#a34f58}
+.task input{border-color:#d8aeb1}
+.task input:checked{background:#b66b79;border-color:#b66b79}
+.practice{background:#fff1ef;color:#815c62;border:1px dashed #eccdca}
+.practice b{color:#8e4e5b}
+.priority{background:linear-gradient(130deg,#fffdfc,#fff0ee)}
+.priority h2{color:#713d48}
+.notes textarea{background:#fffaf9;border-color:#efd2d0;color:#542b35}
+.notes textarea:focus{outline:2px solid #e6b3b2}
+.datebox input{border-color:#e9c9c8;background:#fffaf9}
+.day-foot{color:#a47d83}
+@media(min-width:900px){.days{grid-template-columns:1fr 1fr}}
+/* Decorative study stickers */
+.sticker-row{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 4px}
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+ background:rgba(255,255,255,.8);border:1px solid #efd2d0;color:#89525d;font-size:12px;font-weight:700;
+ box-shadow:0 4px 12px rgba(164,94,105,.08)}
+.sticker:nth-child(2){transform:rotate(1.5deg);background:#fff0ed}
+.sticker:nth-child(3){transform:rotate(-1deg);background:#fff8e9}
+.sticker:nth-child(4){background:#f8eff8}
+.day-head:after{content:"✿";color:#d99a9c;font-size:17px;position:absolute;right:14px;top:8px;opacity:.55}
+.day{overflow:hidden}
+.day:before{content:"";position:absolute;right:-13px;bottom:-19px;width:60px;height:60px;border-radius:50%;background:rgba(244,205,201,.14);pointer-events:none}
+.priority:after{content:"🌷  ✨";display:block;text-align:right;font-size:19px;opacity:.75;margin-top:12px}
+
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><p class="eyebrow">Your 7-day learning sprint</p><h1>Java Learning Tracker ✨</h1><p class="sub">A focused one-week plan. Check off each topic as you learn it. 💗</p>
+<div class="sticker-row" aria-label="Study motivation stickers">
+ <span class="sticker">🌸 Learn a little every day</span>
+ <span class="sticker">☕ Sip • Study • Repeat</span>
+ <span class="sticker">🎀 You’ve got this!</span>
+ <span class="sticker">✨ One week, big progress</span>
+</div><div class="datebox">Start date <input id="startDate" type="date" aria-label="Start date"></div></div><div class="actions"><button class="btn" id="reset">Reset progress</button><button class="btn primary" id="print">Print schedule</button></div></header>
+<section class="summary">
+<div class="panel progress-panel"><div class="progress-head"><div><div class="muted">Overall completion</div><div class="big" id="percent">0%</div></div><div class="muted" id="count">0 of 45 topics</div></div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div class="panel stat"><strong id="daysDone">0/7</strong><span>Days completed</span></div>
+<div class="panel stat"><strong id="topicsLeft">45</strong><span>Topics remaining</span></div>
+</section>
+<div class="section-title"><h2>🌷 Your daily learning schedule</h2><span>Progress saves automatically on this device</span></div>
+<section class="days" id="days"></section>
+<section class="priority"><h2>What you must prioritize</h2><p>If your time becomes limited, focus on these topics first:</p><ol><li>Variables, data types and operators.</li><li>Conditional statements and loops.</li><li>Arrays and strings.</li><li>Methods.</li><li>OOP concepts (all four pillars).</li><li>Exception handling.</li><li>Collections Framework.</li></ol></section>
+<section class="panel notes"><label for="notes">My learning notes</label><textarea id="notes" placeholder="Write down doubts, examples to revisit, or what you learned today..."></textarea></section>
+</main><div class="toast" id="toast">Progress saved</div>
+<script>
+const plan=[
+{title:"Day 1 — Java Fundamentals",level:"Beginner",topics:["What is Java?","JDK, JRE and JVM.","Installing Java and IDE.","First Java program.","Variables and data types.","Input using Scanner.","Operators."],practice:"Calculator, swapping numbers, simple interest."},
+{title:"Day 2 — Conditions and Loops",topics:["if, if-else, nested if.","Switch statement.","For, while and do-while.","Break and continue."],practice:"Prime number, factorial, palindrome, Fibonacci, patterns."},
+{title:"Day 3 — Arrays, Strings and Methods",topics:["One-dimensional arrays.","Two-dimensional arrays.","String methods.","StringBuilder.","Methods and parameters.","Recursion basics."],practice:"Reverse string, largest array element, sorting, duplicate elements."},
+{title:"Day 4 — Object-Oriented Programming",level:"High priority",topics:["Classes and objects.","Constructors.","Inheritance.","Polymorphism.","Encapsulation.","Abstraction.","Interfaces.","Overloading and overriding."],practice:"Student class and Bank Account class."},
+{title:"Day 5 — Core Java",topics:["Exception handling.","try, catch and finally.","Collections.","ArrayList, LinkedList.","HashSet and HashMap.","Wrapper classes.","File handling basics."],practice:"Student records using ArrayList."},
+{title:"Day 6 — Advanced Concepts",topics:["Multithreading basics.","Lambda expressions.","Stream API basics.","JDBC introduction.","SQL and database connectivity.","JVM memory basics."],practice:"Simple database connectivity example and thread program."},
+{title:"Day 7 — Revision and Project",topics:["Revise all important concepts.","Solve 15–20 coding problems.","Practice Java interview questions.","Build a mini Student Management System.","Take a final Java assessment."]}
+];
+const KEY="javaWeekTracker_v1";let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+const daysEl=document.getElementById("days");
+plan.forEach((day,i)=>{const card=document.createElement("article");card.className="day";const head=document.createElement("div");head.className="day-head";head.innerHTML=`<div><h3>${day.title}</h3><p>${day.topics.length} learning tasks</p></div>${day.level?`<span class="tag ${day.level==="High priority"?"high":""}">${day.level}</span>`:""}`;card.append(head);const tasks=document.createElement("div");tasks.className="tasks";
+day.topics.forEach((topic,j)=>{const id=`d${i}t${j}`;const label=document.createElement("label");label.className="task";const input=document.createElement("input");input.type="checkbox";input.checked=!!state[id];input.addEventListener("change",()=>{state[id]=input.checked;save();label.classList.toggle("done",input.checked)});const span=document.createElement("span");span.textContent=topic;label.classList.toggle("done",input.checked);label.append(input,span);tasks.append(label)});card.append(tasks);
+if(day.practice){const practice=document.createElement("div");practice.className="practice";practice.innerHTML=`<b>Practice:</b> ${day.practice}`;card.append(practice)}
+const foot=document.createElement("div");foot.className="day-foot";foot.innerHTML=`<span>DAY ${i+1}</span><span class="day-progress" id="dp${i}">0/${day.topics.length} complete</span>`;card.append(foot);daysEl.append(card)});
+function save(){state.startDate=document.getElementById("startDate").value;state.notes=document.getElementById("notes").value;localStorage.setItem(KEY,JSON.stringify(state));update();const t=document.getElementById("toast");t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),900)}
+function update(){let total=0,done=0,daysDone=0;plan.forEach((d,i)=>{let n=0;d.topics.forEach((_,j)=>{total++;if(state[`d${i}t${j}`]){done++;n++}});document.getElementById(`dp${i}`).textContent=`${n}/${d.topics.length} complete`;if(n===d.topics.length)daysDone++});document.getElementById("percent").textContent=Math.round(done/total*100)+"%";document.getElementById("count").textContent=`${done} of ${total} topics`;document.getElementById("fill").style.width=(done/total*100)+"%";document.getElementById("daysDone").textContent=`${daysDone}/7`;document.getElementById("topicsLeft").textContent=total-done}
+document.getElementById("startDate").value=state.startDate||"2026-12-01";document.getElementById("notes").value=state.notes||"";document.getElementById("startDate").addEventListener("change",save);document.getElementById("notes").addEventListener("input",save);document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset all checked topics and notes? This cannot be undone.")){state={startDate:document.getElementById("startDate").value};localStorage.setItem(KEY,JSON.stringify(state));document.querySelectorAll(".task input").forEach(x=>{x.checked=false;x.closest(".task").classList.remove("done")});document.getElementById("notes").value="";update()}});document.getElementById("print").addEventListener("click",()=>window.print());update();
+</script></body></html>
